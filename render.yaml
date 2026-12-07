@@ -2,14 +2,13 @@ services:
   - type: web
     name: loud-api
     runtime: node
-    plan: starter
-    buildCommand: npm install --no-audit --no-fund && npx prisma generate
-    preDeployCommand: npx prisma migrate deploy
+    plan: free
+    buildCommand: npm install --include=dev --no-audit --no-fund && npx prisma generate && npx prisma migrate deploy
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
-        value: '26'
+        value: '24'
       - key: NODE_ENV
         value: production
       - key: TRUST_PROXY
@@ -20,11 +19,10 @@ services:
         fromDatabase:
           name: loud-postgres
           property: connectionString
-      - key: ALLOWED_ORIGINS
-        sync: false
 
 databases:
   - name: loud-postgres
-    plan: basic-256mb
+    plan: free
+    postgresMajorVersion: '17'
     databaseName: loud_db
     user: loud_app
