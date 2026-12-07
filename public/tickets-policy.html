@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="#171917" name="theme-color"/>
+    <title>Билеты и заказы — LOUD!</title>
+    <link href="/styles.css" rel="stylesheet"/>
+    <link href="/legal.css" rel="stylesheet"/>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('loud-theme');
+        document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/#home">LOUD<span>!</span></a>
+      </div>
+    </header>
+    <main class="container">
+      <div class="legal-layout">
+        <a class="legal-back" href="/#home" id="legalBack">← Вернуться к афише</a>
+        <nav class="legal-nav">
+          <a data-legal-nav="0" href="/terms.html">Условия использования</a>
+          <a aria-current="page" data-legal-nav="1" href="/tickets-policy.html">Билеты и заказы</a>
+          <a data-legal-nav="2" href="/refund-policy.html">Возвраты</a>
+          <a data-legal-nav="3" href="/visitor-rules.html">Правила посещения</a>
+          <a data-legal-nav="4" href="/privacy.html">Конфиденциальность</a>
+        </nav>
+        <div class="legal-language" data-lang="ru">
+          <h1 class="legal-title">Билеты и заказы<span class="heading-dot">.</span></h1>
+          <p class="legal-lead">Оформление, хранение и использование электронных билетов.</p>
+          <section class="legal-section">
+            <h2>01 / Выбор билета</h2>
+            <p>На странице мероприятия выберите дату посещения, билетную зону и количество. Для фестиваля доступны билеты на день или абонемент на все предусмотренные дни.</p>
+          </section>
+          <section class="legal-section">
+            <h2>02 / Оформление</h2>
+            <p>Покупка требует входа в аккаунт и привязанной карты. Подтверждённый заказ отображается в разделе &laquo;Мои билеты&raquo;.</p>
+          </section>
+          <section class="legal-section">
+            <h2>03 / QR-код</h2>
+            <p>Каждый билет имеет уникальный код. Не передавайте QR-код посторонним: после отметки о входе повторный проход по нему недоступен.</p>
+          </section>
+          <section class="legal-section">
+            <h2>04 / Изменения</h2>
+            <p>Если организатор изменил дату или площадку, пользователь получает письмо на электронную почту. При переносе мероприятия действительность билетов сохраняется в соответствии с направленным письмом.</p>
+          </section>
+          <section class="legal-section">
+            <h2>05 / Поддержка</h2>
+            <p>По вопросам заказа и доступа к билету обращайтесь в поддержку, указав номер заказа. Не сообщайте пароль и полный номер карты.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="legal-footer">
+      <div class="container">
+        <a class="footer-logo" href="/#home">LOUD<span>!</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

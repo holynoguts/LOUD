@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="#171917" name="theme-color"/>
+    <title>Конфиденциальность — LOUD!</title>
+    <link href="/styles.css" rel="stylesheet"/>
+    <link href="/legal.css" rel="stylesheet"/>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('loud-theme');
+        document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/#home">LOUD<span>!</span></a>
+      </div>
+    </header>
+    <main class="container">
+      <div class="legal-layout">
+        <a class="legal-back" href="/#home" id="legalBack">← Вернуться к афише</a>
+        <nav class="legal-nav">
+          <a data-legal-nav="0" href="/terms.html">Условия использования</a>
+          <a data-legal-nav="1" href="/tickets-policy.html">Билеты и заказы</a>
+          <a data-legal-nav="2" href="/refund-policy.html">Возвраты</a>
+          <a data-legal-nav="3" href="/visitor-rules.html">Правила посещения</a>
+          <a aria-current="page" data-legal-nav="4" href="/privacy.html">Конфиденциальность</a>
+        </nav>
+        <div class="legal-language" data-lang="ru">
+          <h1 class="legal-title">Конфиденциальность<span class="heading-dot">.</span></h1>
+          <p class="legal-lead">Какие данные нужны для работы LOUD! и как они используются.</p>
+          <section class="legal-section">
+            <h2>01 / Учётные данные</h2>
+            <p>Для аккаунта используются имя, email и данные авторизации. Данные необходимы для оформления заказов и обращения в поддержку.</p>
+          </section>
+          <section class="legal-section">
+            <h2>02 / Информация о билетах</h2>
+            <p>Хранятся сведения о заказе, мероприятии, выбранном дне, билетной зоне и статусе использования QR-кода.</p>
+          </section>
+          <section class="legal-section">
+            <h2>03 / Сохранённые карты</h2>
+            <p>Для сохранённой карты используются название, тип и только последние четыре цифры. Полные номера карт и CVV в профиле не сохраняются.</p>
+          </section>
+          <section class="legal-section">
+            <h2>04 / Доступ</h2>
+            <p>Данные заказов доступны владельцу аккаунта и уполномоченным сотрудникам в пределах их рабочих функций. Не передавайте данные входа посторонним.</p>
+          </section>
+          <section class="legal-section">
+            <h2>05 / Обращения</h2>
+            <p>Вопросы относительно информации об аккаунте и её обработки можно направить через раздел поддержки. Применяется законодательство Казахстана о персональных данных.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="legal-footer">
+      <div class="container">
+        <a class="footer-logo" href="/#home">LOUD<span>!</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

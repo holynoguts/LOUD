@@ -1,0 +1,193 @@
+erDiagram
+  ARTIST {
+    Int id PK
+    String name
+    DateTime createdAt
+  }
+  VENUE {
+    Int id PK
+    String name
+    DateTime createdAt
+  }
+  EVENT {
+    Int id PK
+    String title
+    DateTime eventDate
+    Decimal price
+    EventStatus status
+    Int artistId FK
+    Int venueId FK
+  }
+  BOOKING {
+    Int id PK
+    Int quantity
+    Int dayIndex
+    Decimal totalPrice
+    BookingStatus status
+    Int eventId FK
+    Int userId FK
+    Int promoCodeId FK
+  }
+  TICKET {
+    Int id PK
+    Int bookingId FK
+    String code
+    TicketStatus status
+    Int ownerUserId FK
+  }
+  EVENTARTIST {
+    Int eventId PK,FK
+    Int artistId PK,FK
+  }
+  USER {
+    Int id PK
+    String email
+    String name
+    UserRole role
+    DateTime createdAt
+  }
+  USERSESSION {
+    Int id PK
+    Int userId FK
+    DateTime createdAt
+    DateTime expiresAt
+  }
+  SEATHOLD {
+    Int id PK
+    Int eventId FK
+    Int dayIndex
+    String zoneCode
+    String seatLabel
+    Int userId FK
+    DateTime expiresAt
+  }
+  PROMOCODE {
+    Int id PK
+    String code
+    Int percent
+    Decimal amount
+    DateTime expiresAt
+    Int eventId FK
+    DateTime createdAt
+  }
+  ARTISTFOLLOW {
+    Int userId PK,FK
+    Int artistId PK,FK
+    DateTime createdAt
+  }
+  USERNOTIFICATION {
+    Int id PK
+    Int userId FK
+    String title
+    DateTime createdAt
+  }
+  TICKETTRANSFER {
+    Int id PK
+    Int ticketId FK
+    Int fromUserId FK
+    Int toUserId FK
+  }
+  TICKETREFUND {
+    Int id PK
+    Int ticketId FK
+    Int requesterId FK
+    RefundStatus status
+    Int reviewerId FK
+    DateTime createdAt
+  }
+  EVENTANNOUNCEMENT {
+    Int id PK
+    Int eventId FK
+    String title
+    AnnouncementType type
+    DateTime createdAt
+  }
+  SUPPORTREQUEST {
+    Int id PK
+    Int userId FK
+    String subject
+    SupportStatus status
+    DateTime createdAt
+  }
+  SUPPORTMESSAGE {
+    Int id PK
+    Int requestId FK
+    Int senderId FK
+    Boolean isBot
+    String body
+    DateTime createdAt
+  }
+  SAVEDCARD {
+    Int id PK
+    Int userId FK
+    String label
+    String last4
+    DateTime createdAt
+  }
+  EVENTCANCELLATIONREFUND {
+    Int id PK
+    Int ticketId FK
+    Int bookingId FK
+    Int eventId FK
+    String email
+    Decimal amount
+    String status
+  }
+  EVENTMAILOUTBOX {
+    Int id PK
+    Int eventId FK
+    String email
+    String type
+    String subject
+    String status
+    DateTime createdAt
+  }
+  FESTIVALSLOT {
+    Int id PK
+    Int eventId FK
+    Int artistId FK
+    Int dayIndex
+    String stage
+    DateTime startsAt
+    DateTime createdAt
+  }
+  EVENTFAVORITE {
+    Int userId PK,FK
+    Int eventId PK,FK
+    DateTime createdAt
+  }
+  ARTIST ||--o{ ARTISTFOLLOW : "artistId"
+  ARTIST ||--o{ EVENT : "artistId"
+  ARTIST ||--o{ EVENTARTIST : "artistId"
+  ARTIST ||--o{ FESTIVALSLOT : "artistId"
+  BOOKING ||--o{ EVENTCANCELLATIONREFUND : "bookingId"
+  BOOKING ||--o{ TICKET : "bookingId"
+  EVENT ||--o{ BOOKING : "eventId"
+  EVENT ||--o{ EVENTANNOUNCEMENT : "eventId"
+  EVENT ||--o{ EVENTARTIST : "eventId"
+  EVENT ||--o{ EVENTCANCELLATIONREFUND : "eventId"
+  EVENT ||--o{ EVENTFAVORITE : "eventId"
+  EVENT ||--o{ EVENTMAILOUTBOX : "eventId"
+  EVENT ||--o{ FESTIVALSLOT : "eventId"
+  EVENT ||--o{ PROMOCODE : "eventId"
+  EVENT ||--o{ SEATHOLD : "eventId"
+  PROMOCODE ||--o{ BOOKING : "promoCodeId"
+  SUPPORTREQUEST ||--o{ SUPPORTMESSAGE : "requestId"
+  TICKET ||--o{ EVENTCANCELLATIONREFUND : "ticketId"
+  TICKET ||--o{ TICKETREFUND : "ticketId"
+  TICKET ||--o{ TICKETTRANSFER : "ticketId"
+  USER ||--o{ ARTISTFOLLOW : "userId"
+  USER ||--o{ BOOKING : "userId"
+  USER ||--o{ EVENTFAVORITE : "userId"
+  USER ||--o{ SAVEDCARD : "userId"
+  USER ||--o{ SEATHOLD : "userId"
+  USER ||--o{ SUPPORTMESSAGE : "senderId"
+  USER ||--o{ SUPPORTREQUEST : "userId"
+  USER ||--o{ TICKET : "ownerUserId"
+  USER ||--o{ TICKETREFUND : "requesterId"
+  USER ||--o{ TICKETREFUND : "reviewerId"
+  USER ||--o{ TICKETTRANSFER : "fromUserId"
+  USER ||--o{ TICKETTRANSFER : "toUserId"
+  USER ||--o{ USERNOTIFICATION : "userId"
+  USER ||--o{ USERSESSION : "userId"
+  VENUE ||--o{ EVENT : "venueId"

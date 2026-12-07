@@ -1,0 +1,52 @@
+{
+  "name": "loud-api",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LOUD! — концертные билеты: REST API, корзина, личный кабинет и панель организатора",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "db:validate": "prisma validate",
+    "db:generate": "prisma generate",
+    "db:check": "node scripts/db-check.js",
+    "db:diagnose": "node scripts/db-diagnose.js",
+    "admin:create": "node scripts/create-admin.js",
+    "predev": "node scripts/prepare.js",
+    "prestart": "node ./node_modules/prisma/build/index.js generate",
+    "test:unit": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --selectProjects unit --runInBand",
+    "test:integration": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs --selectProjects integration --runInBand",
+    "test:practice": "npm run test && npm run test:unit && npm run test:integration",
+    "test:smoke": "node scripts/smoke-test.js",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.js",
+    "venues:add": "node scripts/add-venues.js",
+    "practice:verify": "node scripts/practice-verify.js",
+    "practice:smoke": "node scripts/practice-smoke.js",
+    "photos:download": "node scripts/cache-venue-photos.js"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "dotenv": "16.6.1",
+    "express": "4.21.2",
+    "qrcode": "1.5.4",
+    "nodemailer": "^7.0.0",
+    "helmet": "^8.1.0",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^8.1.0"
+  },
+  "devDependencies": {
+    "prisma": "6.19.3",
+    "jest": "^30.2.0",
+    "supertest": "^7.1.4",
+    "@jest/globals": "^30.2.0"
+  },
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  }
+}

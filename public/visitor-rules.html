@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="#171917" name="theme-color"/>
+    <title>Правила посещения — LOUD!</title>
+    <link href="/styles.css" rel="stylesheet"/>
+    <link href="/legal.css" rel="stylesheet"/>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('loud-theme');
+        document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/#home">LOUD<span>!</span></a>
+      </div>
+    </header>
+    <main class="container">
+      <div class="legal-layout">
+        <a class="legal-back" href="/#home" id="legalBack">← Вернуться к афише</a>
+        <nav class="legal-nav">
+          <a data-legal-nav="0" href="/terms.html">Условия использования</a>
+          <a data-legal-nav="1" href="/tickets-policy.html">Билеты и заказы</a>
+          <a data-legal-nav="2" href="/refund-policy.html">Возвраты</a>
+          <a aria-current="page" data-legal-nav="3" href="/visitor-rules.html">Правила посещения</a>
+          <a data-legal-nav="4" href="/privacy.html">Конфиденциальность</a>
+        </nav>
+        <div class="legal-language" data-lang="ru">
+          <h1 class="legal-title">Правила посещения<span class="heading-dot">.</span></h1>
+          <p class="legal-lead">Информация о допуске и безопасности на площадках.</p>
+          <section class="legal-section">
+            <h2>01 / Вход</h2>
+            <p>Подготовьте QR-билет, а при необходимости удостоверение личности. Правила входа, указанные для конкретного мероприятия, имеют приоритет в пределах закона.</p>
+          </section>
+          <section class="legal-section">
+            <h2>02 / Возраст</h2>
+            <p>Проверяйте возрастной рейтинг заранее. Допуск несовершеннолетних определяется возрастной категорией мероприятия и правилами организатора.</p>
+          </section>
+          <section class="legal-section">
+            <h2>03 / Безопасность</h2>
+            <p>Нельзя проносить опасные предметы, нарушать общественный порядок или мешать работе персонала. Выполняйте законные требования сотрудников площадки.</p>
+          </section>
+          <section class="legal-section">
+            <h2>04 / Время и место</h2>
+            <p>Учитывайте время открытия дверей, начала выступления и завершения. Для многодневных мероприятий посещайте дату, указанную в билете.</p>
+          </section>
+          <section class="legal-section">
+            <h2>05 / Помощь</h2>
+            <p>Если на входе возникла проблема, обращайтесь к представителю организатора или в поддержку LOUD! с номером билета.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="legal-footer">
+      <div class="container">
+        <a class="footer-logo" href="/#home">LOUD<span>!</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

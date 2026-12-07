@@ -1,0 +1,13 @@
+import { requireAdmin } from '../services/auth.service.js';
+import { Router } from 'express';
+import { eventController } from '../controllers/event.controller.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+router.get('/', asyncHandler(eventController.list));
+router.get('/:id/day-availability', asyncHandler(eventController.dayAvailability));
+router.get('/:id/occupied-seats', asyncHandler(eventController.occupiedSeats));
+router.get('/:id', asyncHandler(eventController.get));
+router.post('/', requireAdmin, asyncHandler(eventController.create));
+router.patch('/:id', requireAdmin, asyncHandler(eventController.update));
+router.delete('/:id', requireAdmin, asyncHandler(eventController.remove));
+export default router;

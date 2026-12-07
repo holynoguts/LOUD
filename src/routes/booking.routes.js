@@ -1,0 +1,11 @@
+import { requireAuth, requireAdmin } from '../services/auth.service.js';
+import { Router } from 'express';
+import { bookingController } from '../controllers/booking.controller.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+router.get('/', requireAdmin, asyncHandler(bookingController.list));
+router.get('/:id', requireAuth, asyncHandler(bookingController.get));
+router.post('/', requireAuth, asyncHandler(bookingController.create));
+router.patch('/:id', requireAuth, asyncHandler(bookingController.update));
+router.delete('/:id', requireAdmin, asyncHandler(bookingController.remove));
+export default router;

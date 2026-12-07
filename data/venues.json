@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Motor Club",
+    "city": "Алматы",
+    "address": "проспект Назарбаева, 50",
+    "capacity": 1000,
+    "type": "Клуб;концерты",
+    "source": "https://afisha.yandex.kz/almaty/concert/places"
+  },
+  {
+    "name": "Colossus Space",
+    "city": "Алматы",
+    "address": "ул. Калдаякова, 17",
+    "capacity": 1000,
+    "type": "Клуб;концерты",
+    "source": "https://afisha.yandex.kz/almaty/concert/places"
+  },
+  {
+    "name": "Дворец Республики",
+    "city": "Алматы",
+    "address": "проспект Достык, 56",
+    "capacity": 2567,
+    "type": "Концертный зал",
+    "source": "https://almaty-ayenderi.kz/"
+  },
+  {
+    "name": "Дворец спорта имени Балуана Шолака",
+    "city": "Алматы",
+    "address": "проспект Абая, 44",
+    "capacity": 3750,
+    "type": "Арена;концерты",
+    "source": "https://kino.kz/ru/concert"
+  },
+  {
+    "name": "Almaty Theatre",
+    "city": "Алматы",
+    "address": "площадь Халык, Аллея 34",
+    "capacity": 700,
+    "type": "Театр;концерты",
+    "source": "https://kino.kz/ru/concert"
+  },
+  {
+    "name": "Казахский национальный театр оперы и балета имени Абая",
+    "city": "Алматы",
+    "address": "ул. Кабанбай батыра, 110",
+    "capacity": 789,
+    "type": "Опера;концерты",
+    "source": "https://abaykazntob.kz/en/about-the-theater/"
+  },
+  {
+    "name": "Казахская государственная филармония имени Жамбыла",
+    "city": "Алматы",
+    "address": "ул. Калдаякова, 35",
+    "capacity": 1000,
+    "type": "Филармония",
+    "source": "https://kino.kz/ru/concert"
+  },
+  {
+    "name": "Almaty Arena",
+    "city": "Алматы",
+    "address": "мкр. Нуркент, 6",
+    "capacity": 12000,
+    "type": "Арена",
+    "source": "https://kino.kz/ru/concert"
+  },
+  {
+    "name": "Halyk Arena",
+    "city": "Алматы",
+    "address": "Кульджинский тракт, 2Д",
+    "capacity": 3000,
+    "type": "Арена",
+    "source": "https://almatytourism.com/venue/halyk-arena/"
+  },
+  {
+    "name": "Центральный стадион Алматы",
+    "city": "Алматы",
+    "address": "ул. Сатпаева, 29/3",
+    "capacity": 23804,
+    "type": "Стадион;концерты",
+    "source": "https://kino.kz/ru/concert"
+  },
+  {
+    "name": "Студенческий театр Concordia",
+    "city": "Алматы",
+    "address": "ул. Богенбай батыра, 151",
+    "capacity": 990,
+    "type": "Концертный зал",
+    "source": "https://kaznmu.edu.kz/en/concordia-theatre-at-kaznmu-named-after-s-d-asfendiyarov/"
+  },
+  {
+    "name": "EverJazz",
+    "city": "Алматы",
+    "address": "ул. Жандосова, 1/1",
+    "capacity": 100,
+    "type": "Джаз-клуб",
+    "source": "https://everjazz.kz/"
+  },
+  {
+    "name": "Музкафе",
+    "city": "Алматы",
+    "address": "проспект Абая, 117",
+    "capacity": 120,
+    "type": "Живая музыка",
+    "source": "https://kz.kinoafisha.info/almaty/concerts/live-music/"
+  },
+  {
+    "name": "Рок-клуб «Жесть»",
+    "city": "Алматы",
+    "address": "ул. Розыбакиева, 234",
+    "capacity": 750,
+    "type": "Рок-клуб",
+    "source": "https://showmarket.kz/event/kmnchrs-tribyut-kisha-28-11"
+  },
+  {
+    "name": "Театр традиционного искусства «Алатау»",
+    "city": "Алматы",
+    "address": "мкр. Нуркент, 6",
+    "capacity": 691,
+    "type": "Театр;концерты",
+    "source": "https://alatau-theatre.kz/"
+  },
+  {
+    "name": "Дворец школьников Алматы",
+    "city": "Алматы",
+    "address": "проспект Достык, 124",
+    "capacity": 1000,
+    "type": "Концертное пространство",
+    "source": "https://afisha.yandex.kz/almaty/concert/places"
+  },
+  {
+    "name": "Центр современной культуры «Целинный»",
+    "city": "Алматы",
+    "address": "ул. Масанчи, 59",
+    "capacity": 500,
+    "type": "Культурное пространство",
+    "source": "https://afisha.yandex.kz/almaty/concert/places"
+  },
+  {
+    "name": "Bla Bla Bar",
+    "city": "Алматы",
+    "address": "ул. Сатпаева, 1а",
+    "capacity": 800,
+    "type": "Клуб",
+    "source": "https://afisha.yandex.kz/almaty/concert/places"
+  },
+  {
+    "name": "Концертный зал оркестра имени Курмангазы",
+    "city": "Алматы",
+    "address": "проспект Абылай хана, 83",
+    "capacity": 430,
+    "type": "Концертный зал",
+    "source": "https://kurmangazy-orchestra.kz/ru/visitors/"
+  },
+  {
+    "name": "Barbolsyn",
+    "city": "Алматы",
+    "address": "ул. Шокана Уалиханова, 47",
+    "capacity": 100,
+    "type": "Бар;музыка",
+    "source": "https://yandex.com/maps/org/barbolsyn/172733533573/"
+  },
+  {
+    "name": "Первомайские пруды",
+    "city": "Алматы",
+    "address": "Алматинская обл., Илийский р-н, с. Мухаметжан Туймебаев, промзона, участок 11б",
+    "capacity": 7000,
+    "type": "Открытое фестивальное пространство",
+    "source": "https://kino.kz/ru/locations"
+  }
+]

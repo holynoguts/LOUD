@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+
+.venue-cache/
+.artist-cache/
+public/posters/uploads/
+coverage/
+*.log
+.tmp/
+.DS_Store
+
+/надо для колледжа/
