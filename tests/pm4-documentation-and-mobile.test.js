@@ -6,7 +6,7 @@ import { join } from 'node:path';
 const root = new URL('../', import.meta.url);
 const source = path => readFileSync(new URL(path, root), 'utf8');
 
-const index = JSON.parse(source('надо для колледжа/docs/API_ROUTE_INDEX.json'));
+const index = JSON.parse(source('docs/API_ROUTE_INDEX.json'));
 const readme = source('README.md');
 const schema = source('prisma/schema.prisma');
 const erd = source('prisma/ERD.mmd');
@@ -54,7 +54,7 @@ test('ER-диаграмма содержит каждую модель из sche
 });
 
 test('Учебная коллекция Postman содержит сценарии CRUD, JWT и ошибок', () => {
-  const collection = JSON.parse(source('надо для колледжа/docs/LOUD_PM4.postman_collection.json'));
+  const collection = JSON.parse(source('docs/LOUD_PM4.postman_collection.json'));
   const methods = new Set(collection.item.map(item => item.request.method));
   for (const method of ['GET', 'POST', 'PATCH', 'DELETE']) {
     assert.ok(methods.has(method), `Не хватает ${method}`);

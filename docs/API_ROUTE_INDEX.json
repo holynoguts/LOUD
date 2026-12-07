@@ -1,0 +1,886 @@
+[
+  {
+    "module": "health",
+    "method": "GET",
+    "route": "/api/health",
+    "description": "Проверить доступ к PostgreSQL",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "admin",
+    "method": "GET",
+    "route": "/api/admin/dashboard",
+    "description": "Сводные показатели организатора",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "admin",
+    "method": "GET",
+    "route": "/api/admin/orders",
+    "description": "Последние заказы пользователей",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "admin",
+    "method": "GET",
+    "route": "/api/admin/check-in/:code",
+    "description": "Проверка билета по коду перед входом",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "admin",
+    "method": "POST",
+    "route": "/api/admin/check-in/:code",
+    "description": "Отметить билет использованным",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "admin",
+    "method": "GET",
+    "route": "/api/admin/cancellation-refunds",
+    "description": "Возвраты по отменённым мероприятиям",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "admin",
+    "method": "POST",
+    "route": "/api/admin/cancellation-refunds/:id/processed",
+    "description": "Отметить возврат обработанным",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": {
+      "reference": "REF-2027-12345"
+    }
+  },
+  {
+    "module": "admin",
+    "method": "GET",
+    "route": "/api/admin/mail",
+    "description": "Очередь исходящих писем",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "admin",
+    "method": "POST",
+    "route": "/api/admin/mail/retry",
+    "description": "Повторная отправка писем",
+    "access": "admin",
+    "status": 200,
+    "query": "`eventId` передаётся в JSON (необязательно)",
+    "body": {
+      "eventId": 1
+    }
+  },
+  {
+    "module": "artist",
+    "method": "GET",
+    "route": "/api/artists",
+    "description": "Список артистов",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "artist",
+    "method": "GET",
+    "route": "/api/artists/:id",
+    "description": "Информация об артисте по ID",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "artist",
+    "method": "POST",
+    "route": "/api/artists",
+    "description": "Создать артиста",
+    "access": "admin",
+    "status": 201,
+    "query": null,
+    "body": {
+      "name": "Новый артист",
+      "genre": "Рок",
+      "country": "Казахстан"
+    }
+  },
+  {
+    "module": "auth",
+    "method": "POST",
+    "route": "/api/auth/register",
+    "description": "Регистрация нового пользователя",
+    "access": "guest",
+    "status": 201,
+    "query": null,
+    "body": {
+      "name": "Иван Иванов",
+      "email": "ivan@example.com",
+      "password": "StrongPassword123"
+    }
+  },
+  {
+    "module": "auth",
+    "method": "POST",
+    "route": "/api/auth/login",
+    "description": "Вход и получение JWT",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": {
+      "email": "ivan@example.com",
+      "password": "StrongPassword123"
+    }
+  },
+  {
+    "module": "auth",
+    "method": "POST",
+    "route": "/api/auth/logout",
+    "description": "Завершение сессии",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "auth",
+    "method": "GET",
+    "route": "/api/auth/me",
+    "description": "Текущий авторизованный пользователь",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "auth",
+    "method": "GET",
+    "route": "/api/auth/me/bookings",
+    "description": "Заказы текущего пользователя",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "auth",
+    "method": "PATCH",
+    "route": "/api/auth/me",
+    "description": "Изменить собственное имя",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": {
+      "name": "Иван Петров"
+    }
+  },
+  {
+    "module": "booking",
+    "method": "GET",
+    "route": "/api/bookings",
+    "description": "Список всех броней",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "booking",
+    "method": "GET",
+    "route": "/api/bookings/:id",
+    "description": "Просмотр своей брони или брони администратором",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "booking",
+    "method": "POST",
+    "route": "/api/bookings",
+    "description": "Забронировать билеты",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": {
+      "customerName": "Иван Иванов",
+      "customerEmail": "ivan@example.com",
+      "quantity": 1,
+      "eventId": 1,
+      "dayIndex": 0,
+      "zoneCode": "DANCE"
+    }
+  },
+  {
+    "module": "booking",
+    "method": "PATCH",
+    "route": "/api/bookings/:id",
+    "description": "Отменить свою бронь",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": {
+      "status": "CANCELLED"
+    }
+  },
+  {
+    "module": "booking",
+    "method": "DELETE",
+    "route": "/api/bookings/:id",
+    "description": "Удалить бронь администратором",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "card",
+    "method": "GET",
+    "route": "/api/cards",
+    "description": "Сохранённые реквизиты-маски пользователя",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "card",
+    "method": "POST",
+    "route": "/api/cards",
+    "description": "Добавить маску карты для тестового оформления",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": {
+      "bank": "Kaspi Bank",
+      "brand": "Visa",
+      "last4": "1234",
+      "expiryMonth": 12,
+      "expiryYear": 2028
+    }
+  },
+  {
+    "module": "card",
+    "method": "DELETE",
+    "route": "/api/cards/:id",
+    "description": "Удалить свою маску карты",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "cart",
+    "method": "POST",
+    "route": "/api/cart/checkout",
+    "description": "Оформить несколько позиций корзины",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": {
+      "cardId": 1,
+      "items": [
+        {
+          "eventId": 1,
+          "dayIndex": 0,
+          "zoneCode": "DANCE",
+          "quantity": 2
+        }
+      ]
+    }
+  },
+  {
+    "module": "event",
+    "method": "GET",
+    "route": "/api/events",
+    "description": "Каталог концертов и фильтры",
+    "access": "guest",
+    "status": 200,
+    "query": "`city`, `artistId`, `status`, `dateFrom`, `dateTo` (все необязательные)",
+    "body": null
+  },
+  {
+    "module": "event",
+    "method": "GET",
+    "route": "/api/events/:id/day-availability",
+    "description": "Доступность билетов по дням",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "event",
+    "method": "GET",
+    "route": "/api/events/:id/occupied-seats",
+    "description": "Занятые места по дню",
+    "access": "guest",
+    "status": 200,
+    "query": "`dayIndex` (по умолчанию 0)",
+    "body": null
+  },
+  {
+    "module": "event",
+    "method": "GET",
+    "route": "/api/events/:id",
+    "description": "Подробная карточка концерта",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "event",
+    "method": "POST",
+    "route": "/api/events",
+    "description": "Создать концерт",
+    "access": "admin",
+    "status": 201,
+    "query": "`city`, `artistId`, `status`, `dateFrom`, `dateTo` (все необязательные)",
+    "body": {
+      "title": "LOUD! LIVE",
+      "eventDate": "2027-09-18T14:00:00.000Z",
+      "price": 15000,
+      "totalSeats": 300,
+      "artistId": 1,
+      "venueId": 1,
+      "saleMode": "PURCHASE"
+    }
+  },
+  {
+    "module": "event",
+    "method": "PATCH",
+    "route": "/api/events/:id",
+    "description": "Изменить концерт",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": {
+      "title": "Обновлённое название концерта"
+    }
+  },
+  {
+    "module": "event",
+    "method": "DELETE",
+    "route": "/api/events/:id",
+    "description": "Удалить концерт",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "POST",
+    "route": "/api/fans/promo/quote",
+    "description": "Рассчитать скидку по промокоду",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": {
+      "eventId": 1,
+      "code": "LOUD10",
+      "subtotal": 30000
+    }
+  },
+  {
+    "module": "fans",
+    "method": "GET",
+    "route": "/api/fans/mail/status",
+    "description": "Проверить настроен ли SMTP",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "GET",
+    "route": "/api/fans/me/tickets",
+    "description": "Электронные билеты пользователя",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "GET",
+    "route": "/api/fans/me/follows",
+    "description": "Подписки на артистов",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "POST",
+    "route": "/api/fans/artists/:id/follow",
+    "description": "Подписаться на артиста",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "DELETE",
+    "route": "/api/fans/artists/:id/follow",
+    "description": "Отписаться от артиста",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "GET",
+    "route": "/api/fans/admin/analytics",
+    "description": "Аналитика организатора",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "GET",
+    "route": "/api/fans/admin/promos",
+    "description": "Все промокоды организатора",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "POST",
+    "route": "/api/fans/admin/promos",
+    "description": "Создать промокод",
+    "access": "admin",
+    "status": 201,
+    "query": null,
+    "body": {
+      "code": "LOUD10",
+      "percent": 10,
+      "maxUses": 50
+    }
+  },
+  {
+    "module": "fans",
+    "method": "POST",
+    "route": "/api/fans/admin/events/:id/announce",
+    "description": "Поставить оповещение подписчикам в очередь",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "fans",
+    "method": "POST",
+    "route": "/api/fans/tickets/:code/email",
+    "description": "Отправить PDF билета на email",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": {
+      "pdfBase64": "JVBERi0xLjQKLi4u"
+    }
+  },
+  {
+    "module": "festival",
+    "method": "GET",
+    "route": "/api/festival/events/:id/lineup",
+    "description": "Программа выступлений фестиваля",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "festival",
+    "method": "POST",
+    "route": "/api/festival/admin/events/:id/lineup",
+    "description": "Добавить выступление в программу",
+    "access": "admin",
+    "status": 201,
+    "query": null,
+    "body": {
+      "dayIndex": 0,
+      "artistId": 2,
+      "stage": "Главная сцена",
+      "startsAt": "2027-08-24T18:00:00.000Z",
+      "endsAt": "2027-08-24T19:00:00.000Z"
+    }
+  },
+  {
+    "module": "festival",
+    "method": "DELETE",
+    "route": "/api/festival/admin/lineup/:id",
+    "description": "Удалить выступление программы",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "festival",
+    "method": "GET",
+    "route": "/api/festival/me/favorites",
+    "description": "ID избранных концертов пользователя",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "festival",
+    "method": "POST",
+    "route": "/api/festival/me/favorites/:id",
+    "description": "Добавить концерт в избранное",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "festival",
+    "method": "DELETE",
+    "route": "/api/festival/me/favorites/:id",
+    "description": "Убрать концерт из избранного",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "purchase",
+    "method": "POST",
+    "route": "/api/purchases",
+    "description": "Оформить покупку билетов",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": {
+      "customerName": "Иван Иванов",
+      "customerEmail": "ivan@example.com",
+      "quantity": 1,
+      "eventId": 1,
+      "cardId": 1,
+      "dayIndex": 0,
+      "zoneCode": "DANCE"
+    }
+  },
+  {
+    "module": "refunds",
+    "method": "GET",
+    "route": "/api/refunds/me/refunds",
+    "description": "История заявок на возврат",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "refunds",
+    "method": "GET",
+    "route": "/api/refunds/me/cancellation-refunds",
+    "description": "Возвраты, связанные с отменёнными мероприятиями",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "refunds",
+    "method": "POST",
+    "route": "/api/refunds/tickets/:code/refund",
+    "description": "Подать заявку на возврат билета",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": {
+      "reason": "Не смогу посетить концерт"
+    }
+  },
+  {
+    "module": "refunds",
+    "method": "GET",
+    "route": "/api/refunds/admin/refunds",
+    "description": "Заявки на возврат для администратора",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "refunds",
+    "method": "POST",
+    "route": "/api/refunds/admin/refunds/:id/decision",
+    "description": "Принять решение по возврату",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": {
+      "decision": "APPROVED",
+      "note": "Возврат согласован"
+    }
+  },
+  {
+    "module": "refunds",
+    "method": "GET",
+    "route": "/api/refunds/events/:id/announcements",
+    "description": "Объявления конкретного мероприятия",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "refunds",
+    "method": "GET",
+    "route": "/api/refunds/admin/announcements",
+    "description": "Все объявления для администратора",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "refunds",
+    "method": "POST",
+    "route": "/api/refunds/admin/events/:id/announcements",
+    "description": "Создать объявление и уведомления",
+    "access": "admin",
+    "status": 201,
+    "query": null,
+    "body": {
+      "title": "Изменено время входа",
+      "message": "Открытие дверей в 18:00",
+      "type": "TIME_CHANGE"
+    }
+  },
+  {
+    "module": "refunds",
+    "method": "GET",
+    "route": "/api/refunds/admin/check-ins",
+    "description": "История использованных на входе билетов",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "support",
+    "method": "GET",
+    "route": "/api/support/me",
+    "description": "Открытые обращения пользователя",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "support",
+    "method": "POST",
+    "route": "/api/support/requests",
+    "description": "Создать обращение в поддержку",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": {
+      "subject": "Вопрос по электронному билету",
+      "message": "Подскажите, где найти мой билет после покупки?",
+      "category": "TICKET",
+      "language": "ru"
+    }
+  },
+  {
+    "module": "support",
+    "method": "GET",
+    "route": "/api/support/admin",
+    "description": "Обращения всех пользователей для администратора",
+    "access": "admin",
+    "status": 200,
+    "query": "`status` (необязательный)",
+    "body": null
+  },
+  {
+    "module": "support",
+    "method": "GET",
+    "route": "/api/support/requests/:id",
+    "description": "Просмотреть доступное обращение",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "support",
+    "method": "POST",
+    "route": "/api/support/requests/:id/messages",
+    "description": "Отправить сообщение в чат обращения",
+    "access": "user",
+    "status": 201,
+    "query": null,
+    "body": {
+      "message": "Спасибо, уточните, пожалуйста"
+    }
+  },
+  {
+    "module": "support",
+    "method": "PATCH",
+    "route": "/api/support/requests/:id/resolve",
+    "description": "Закрыть обращение",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "support",
+    "method": "PATCH",
+    "route": "/api/support/admin/requests/:id/status",
+    "description": "Изменить статус обращения администратором",
+    "access": "admin",
+    "status": 200,
+    "query": null,
+    "body": {
+      "status": "IN_PROGRESS"
+    }
+  },
+  {
+    "module": "ticket",
+    "method": "GET",
+    "route": "/api/tickets/:code/qr.svg",
+    "description": "QR-код билета в SVG",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "ticket",
+    "method": "GET",
+    "route": "/api/tickets/:code/svg",
+    "description": "Полный электронный билет в SVG",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "ticket",
+    "method": "GET",
+    "route": "/api/tickets/:code",
+    "description": "Получить свой билет по коду",
+    "access": "user",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "upload",
+    "method": "POST",
+    "route": "/api/admin/posters",
+    "description": "Загрузить афишу JPEG/PNG/WebP (до 4 МБ)",
+    "access": "admin",
+    "status": 201,
+    "query": null,
+    "body": {
+      "dataUrl": "data:image/png;base64,iVBORw0KGgo..."
+    }
+  },
+  {
+    "module": "venue",
+    "method": "GET",
+    "route": "/api/venues",
+    "description": "Список площадок",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "venue",
+    "method": "GET",
+    "route": "/api/venues/:id",
+    "description": "Информация о площадке",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null
+  },
+  {
+    "module": "venue",
+    "method": "POST",
+    "route": "/api/venues",
+    "description": "Создать площадку",
+    "access": "admin",
+    "status": 201,
+    "query": null,
+    "body": {
+      "name": "Новая площадка",
+      "city": "Алматы",
+      "address": "ул. Примерная, 10",
+      "capacity": 500
+    }
+  },
+  {
+    "module": "other",
+    "method": "GET",
+    "route": "/verify/:code",
+    "description": "Открытая HTML-страница проверки билета",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null,
+    "content": "HTML"
+  },
+  {
+    "module": "other",
+    "method": "GET",
+    "route": "/venue-photo/:id",
+    "description": "Фото площадки: изображение или HTTP-ошибка",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null,
+    "content": "изображение"
+  },
+  {
+    "module": "other",
+    "method": "GET",
+    "route": "/artist-photo/:key",
+    "description": "Фото артиста: изображение или HTTP-ошибка",
+    "access": "guest",
+    "status": 200,
+    "query": null,
+    "body": null,
+    "content": "изображение"
+  }
+]

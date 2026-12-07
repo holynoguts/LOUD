@@ -21,7 +21,7 @@ test('Базовая миграция есть',
 test('Есть Render и Ubuntu конфигурации',
   () => {
     assert.ok(existsSync(join(root, 'render.yaml')));
-    assert.ok(existsSync(join(root, 'надо для колледжа/deploy/ubuntu/loud.service')));
+    assert.ok(existsSync(join(root, 'deploy/ubuntu/loud.service')));
   });
 test('Схема базы есть', () => assert.ok(existsSync(join(root, 'prisma/ERD.mmd'))));
 test('В базовой миграции нет DROP',

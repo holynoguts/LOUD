@@ -4,7 +4,7 @@
 
 ## Организация архива
 
-Основной код (`src/`, `public/`, `prisma/`, `data/`, `scripts/`, `tests/`) находится в папке проекта. Курсовая, методички, Postman, ER-диаграмма и необязательные настройки Ubuntu перенесены в папку **`надо для колледжа/`**. Для обычного запуска сайта на Windows эта папка не требуется. `README.md`, `.env.example`, тесты, CI и конфигурация Render сохранены в проекте, так как они используются при проверке и публикации.
+Основной код (`src/`, `public/`, `prisma/`, `data/`, `scripts/`, `tests/`) находится в папке проекта. Курсовая, методички и отчёт хранятся локально в папке **`надо для колледжа/`** (не публикуются). Техническая документация API и Postman находится в `docs/`, а конфигурации Ubuntu — в `deploy/`. Для обычного запуска сайта на Windows эта папка не требуется. `README.md`, `.env.example`, тесты, CI и конфигурация Render сохранены в проекте, так как они используются при проверке и публикации.
 
 ## Технологии и устройство
 
@@ -2274,7 +2274,7 @@ erDiagram
 
 ## Воспроизводимая проверка для предзащиты
 
-Показать проверки можно через Postman или файл `надо для колледжа/docs/LOUD_PM4.postman_collection.json`:
+Показать проверки можно через Postman или файл `docs/LOUD_PM4.postman_collection.json`:
 
 1. `GET /api/health` и `GET /api/events` → **200**; `GET /api/events/:id` с существующим ID → **200**.
 2. `POST /api/auth/register` с уникальным email → **201**; затем `POST /api/auth/login` → **200** и поле `accessToken`. Для повторных тестов используйте новый email.
@@ -2295,17 +2295,17 @@ erDiagram
 4. **До публикации** проверьте `git status`, `git ls-files` и убедитесь, что `.env`, реальные токены и пароли, изображения клиентов, `node_modules` отсутствуют в индексе.
 5. В курсовую впишите только настоящую ссылку на репозиторий. Нельзя выдавать неподтверждённую публикацию за состоявшуюся.
 
-`надо для колледжа/CODE_GUIDE_RU.md` — карта кода. `надо для колледжа/docs/DEFENSE_RU.md` — порядок демонстрации. `надо для колледжа/docs/PM4_CHECKLIST.md` — оставшиеся действия до сдачи. `prisma/ERD.mmd` — эталонная схема базы. `надо для колледжа/docs/LOUD_PM4.postman_collection.json` — примеры запросов.
+`надо для колледжа/CODE_GUIDE_RU.md` — карта кода. `надо для колледжа/docs/DEFENSE_RU.md` — порядок демонстрации. `надо для колледжа/docs/PM4_CHECKLIST.md` — оставшиеся действия до сдачи. `prisma/ERD.mmd` — эталонная схема базы. `docs/LOUD_PM4.postman_collection.json` — примеры запросов.
 
 
 ## Учебная практика ПМ4 — дополнительные задания
 
 LOUD! остаётся платформой концертов и билетов. Для дополнительного ТЗ учебной практики уже использованы корзина билетов, загрузка афиш, регистрация, защищённые маршруты и клиентский JavaScript. Отдельный интернет-магазин не создаётся.
 
-- **Карта требований и команды:** [`надо для колледжа/docs/practice/README_RU.md`](надо для колледжа/docs/practice/README_RU.md).
-- **Готовность к сдаче:** [`надо для колледжа/docs/practice/SUBMISSION_CHECKLIST.md`](надо для колледжа/docs/practice/SUBMISSION_CHECKLIST.md).
-- **Схема развёртывания:** [`надо для колледжа/docs/practice/DEPLOYMENT_SCHEME.md`](надо для колледжа/docs/practice/DEPLOYMENT_SCHEME.md).
-- **Отчёт на 3–5 страниц (Word):** `надо для колледжа/docs/practice/REPORT_PM4.docx` — дополнить реальными результатами публикации.
+- **Карта требований и команды:** [`docs/practice/README_RU.md`](надо для колледжа/docs/practice/README_RU.md).
+- **Готовность к сдаче:** [`docs/practice/SUBMISSION_CHECKLIST.md`](docs/practice/SUBMISSION_CHECKLIST.md).
+- **Схема развёртывания:** [`docs/practice/DEPLOYMENT_SCHEME.md`](docs/practice/DEPLOYMENT_SCHEME.md).
+- **Отчёт на 3–5 страниц (Word):** `надо для колледжа/docs/practice/REPORT_PM4.docx` — хранится только на компьютере; дополнить реальными результатами публикации, в GitHub не загружать.
 - **Проверка файлов без базы:** `npm run practice:verify`.
 - **Проверка работающего API без записи данных:** `SMOKE_BASE_URL=https://ваш-домен npm run practice:smoke`.
 - **Тесты:** `npm test`, `npm run test:unit` и `npm run test:integration`.

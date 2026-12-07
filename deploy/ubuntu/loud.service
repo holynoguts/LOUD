@@ -1,0 +1,22 @@
+[Unit]
+Description=LOUD! Node.js API
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=loud
+Group=loud
+WorkingDirectory=/opt/loud
+EnvironmentFile=/opt/loud/.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/node /opt/loud/src/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/loud/public/posters/uploads /opt/loud/.venue-cache
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

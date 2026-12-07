@@ -20,10 +20,11 @@ const requiredFiles = [
   '.env.example', '.gitignore', 'README.md',
   'jest.config.cjs', 'tests/practice/unit.test.js', 'tests/practice/integration.test.js',
   '.github/workflows/ci.yml', 'render.yaml',
-  'надо для колледжа/deploy/ubuntu/loud.service', 'надо для колледжа/deploy/ubuntu/loud.nginx.conf',
-  'надо для колледжа/deploy/DEPLOYMENT.md', 'надо для колледжа/deploy/CHECKLIST.md',
-  'надо для колледжа/docs/practice/README_RU.md', 'надо для колледжа/docs/practice/DEPLOYMENT_SCHEME.md',
-  'надо для колледжа/docs/practice/REPORT_PM4.docx', 'надо для колледжа/docs/practice/SUBMISSION_CHECKLIST.md'
+  'deploy/ubuntu/loud.service', 'deploy/ubuntu/loud.nginx.conf',
+  'deploy/DEPLOYMENT.md', 'deploy/CHECKLIST.md',
+  'docs/practice/README_RU.md', 'docs/practice/DEPLOYMENT_SCHEME.md',
+  'docs/API_ROUTE_INDEX.json', 'docs/LOUD_PM4.postman_collection.json',
+  'docs/practice/SUBMISSION_CHECKLIST.md'
 ];
 
 for (const path of requiredFiles) {
