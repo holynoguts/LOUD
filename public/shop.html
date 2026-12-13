@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('loud-theme') === 'dark' ? 'dark' : 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+  <title>Магазин билетов — LOUD!</title>
+  <link rel="stylesheet" href="/shop.css">
+  <script type="module" src="/shop.js"></script>
+</head>
+<body>
+  <header class="shop-header">
+    <a href="/#home" class="shop-brand" aria-label="LOUD! — главная">LOUD<span>!</span></a>
+    <nav aria-label="Разделы магазина">
+      <a href="/#home">Афиша</a>
+      <a class="is-active" href="/shop.html" aria-current="page">Магазин</a>
+      <a href="/#cart">Корзина <b id="cart-count">0</b></a>
+      <a href="/#tickets">Мои билеты</a>
+      <a href="/#account">Профиль</a>
+    </nav>
+  </header>
+  <main>
+    <section class="shop-intro">
+      <span class="eyebrow">LOUD! / ИНТЕРНЕТ-МАГАЗИН БИЛЕТОВ</span>
+      <h1>ТВОЙ КОНЦЕРТ.<br><em>ТВОЙ БИЛЕТ.</em></h1>
+      <p>Выбирай концерты, добавляй билеты в корзину и оформляй заказ в одном месте.</p>
+      <a class="shop-back" href="/#home">← Вернуться к афише</a>
+    </section>
+    <form id="shop-filters" class="shop-filters" autocomplete="off">
+      <label>Найти билет<input id="search" name="search" type="search" placeholder="Артист или концерт"></label>
+      <label>Город<input id="city" name="city" type="text" placeholder="Алматы"></label>
+      <label>Цена до, ₸<input id="max-price" name="maxPrice" type="number" min="0" step="1" placeholder="Без ограничения"></label>
+      <label>Сортировка<select id="sort" name="sort"><option value="date_asc">По дате</option><option value="price_asc">Сначала дешевле</option><option value="price_desc">Сначала дороже</option></select></label>
+      <label class="stock-filter"><input id="stock" name="inStock" type="checkbox"> Только в наличии</label>
+      <button type="submit">Найти</button>
+      <button id="reset-filters" type="reset" class="secondary">Сбросить</button>
+    </form>
+    <div class="section-heading"><h2>БИЛЕТЫ В ПРОДАЖЕ<span>.</span></h2><p id="count" aria-live="polite">Загрузка каталога…</p></div>
+    <div id="shop-status" role="status" aria-live="polite"></div>
+    <section id="products" class="shop-grid" aria-label="Каталог билетов"></section>
+  </main>
+  <dialog id="details">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <div id="detail-body"></div>
+  </dialog>
+  <footer><strong>LOUD<span>!</span></strong><p>Электронные билеты. Бронирование и оформление на LOUD!.</p><a href="/#home">На главную</a></footer>
+</body>
+</html>

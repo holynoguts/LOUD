@@ -157,3 +157,58 @@ describe('Безопасная загрузка афиш LOUD!', () => {
     expect(response.status).toBe(400);
   });
 });
+
+
+describe('API магазина билетов, совместимый с LOUD!', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  test('200: GET /api/products возвращает каталог билетов', async () => {
+    const res = await request(app).get('/api/products');
+    expect(res.status).toBe(200);
+    expect(Array.isArray(res.body)).toBe(true);
+    expect(db.event.findMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({ saleMode: 'PURCHASE' })
+    }));
+  });
+
+  test('400: GET /api/products отклоняет неизвестные фильтры', async () => {
+    const res = await request(app).get('/api/products?unknown=1');
+    expect(res.status).toBe(400);
+  });
+
+  test('400: GET /api/products отклоняет несовместимые цены', async () => {
+    const res = await request(app).get('/api/products?minPrice=50000&maxPrice=100');
+    expect(res.status).toBe(400);
+  });
+
+  test('404: GET /api/products/:id отсутствующий товар', async () => {
+    const res = await request(app).get('/api/products/9999');
+    expect(res.status).toBe(404);
+  });
+
+  test('401: POST /api/products требует авторизации', async () => {
+    const res = await request(app).post('/api/products').send({ name: 'Концерт' });
+    expect(res.status).toBe(401);
+  });
+
+  test('403: обычный пользователь не создаёт товары', async () => {
+    db.userSession.findUnique.mockResolvedValueOnce({
+      expiresAt: new Date(Date.now() + 60000),
+      user: { id: 5, name: 'User', role: 'CUSTOMER' }
+    });
+    const res = await request(app).post('/api/products')
+      .set('Authorization', `Bearer ${createAccessToken(5)}`)
+      .send({ name: 'Концерт' });
+    expect(res.status).toBe(403);
+  });
+
+  test('401: PATCH /api/products/:id требует авторизации', async () => {
+    const res = await request(app).patch('/api/products/1').send({ name: 'Новый концерт' });
+    expect(res.status).toBe(401);
+  });
+
+  test('401: DELETE /api/products/:id требует авторизации', async () => {
+    const res = await request(app).delete('/api/products/1');
+    expect(res.status).toBe(401);
+  });
+});

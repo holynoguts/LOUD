@@ -12,7 +12,9 @@ function check(description, condition) {
 }
 
 const requiredFiles = [
-  'src/app.js', 'src/server.js', 'src/routes/cart.routes.js',
+  'src/app.js', 'src/server.js', 'src/routes/product.routes.js', 'src/services/product.service.js',
+  'src/controllers/product.controller.js', 'src/utils/product-catalog.js', 'public/shop.html', 'public/shop.js', 'public/shop.css',
+  'tests/shop-catalog.test.js', 'src/routes/cart.routes.js',
   'src/routes/upload.routes.js', 'src/middleware/security.js',
   'public/index.html', 'public/app.js', 'public/styles.css',
   'prisma/schema.prisma', 'prisma/seed.js',
@@ -46,6 +48,9 @@ check('Защита входа и регистрации от частых за�
 check('Загрузка афиш защищена ролью admin', upload.includes('requireAdmin'));
 check('Афиши ограничены 4 МБ и форматами JPEG/PNG/WebP', upload.includes('4 * 1024 * 1024') && ['image/jpeg', 'image/png', 'image/webp'].every(mime => upload.includes(mime)));
 check('Маршрут здоровья доступен', server.includes("'/api/health'"));
+check('Каталог продуктов подключен', server.includes("'/api/products'"));
+check('Магазин имеет общую корзину LOUD!', read('public/shop.js').includes('loud-cart'));
+check('Админ-доступ к товарам защищён', read('src/routes/product.routes.js').includes('requireAdmin'));
 check('Секреты исключены из Git', gitignore.includes('.env') && gitignore.includes('node_modules/'));
 check('Команды проверки практики доступны', ['test:unit', 'test:integration', 'practice:smoke', 'practice:verify'].every(command => packageJson.scripts[command]));
 check('В README описана учебная практика', read('README.md').includes('Учебная практика ПМ4'));
