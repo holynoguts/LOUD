@@ -3,6 +3,8 @@ const baseUrl = process.env.SMOKE_BASE_URL || 'http://localhost:3000';
 const checks = [
   { name: 'Состояние API', path: '/api/health', status: 200, validate: body => body?.status === 'ok' },
   { name: 'Каталог концертов', path: '/api/events', status: 200, validate: Array.isArray },
+  { name: 'Магазин билетов (страница)', path: '/shop.html', status: 200 },
+  { name: 'Каталог товаров-билетов', path: '/api/products', status: 200, validate: Array.isArray },
   { name: 'Список артистов', path: '/api/artists', status: 200, validate: Array.isArray },
   { name: 'Список площадок', path: '/api/venues', status: 200, validate: Array.isArray },
   { name: 'Корзина без входа', path: '/api/cart/checkout', method: 'POST', status: 401, body: {} },

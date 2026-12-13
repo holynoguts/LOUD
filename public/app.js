@@ -528,11 +528,9 @@ async function api(path, options = {}) {
   const authorizationRequest = path.startsWith('/auth/login') || path.startsWith('/auth/register');
   if (response.status === 401 && !authorizationRequest) {
     sessionStorage.removeItem('loud-access-token');
-    if (state.user) {
-      state.user = null;
-      updateAccountButton();
-      openScreen('account');
-    }
+    state.user = null;
+    updateAccountButton();
+    openScreen('account');
   }
 
   const error = new Error(data?.error?.message || `Ошибка ${response.status}`);
@@ -2681,7 +2679,8 @@ function updateOrganizerNavigation() {
 }
 function updateAccountButton() {
   const accountButton = findElement('#headerAccount');
-  accountButton.textContent = state.user ? state.user.name.split(' ')[0] : 'Войти';
+  accountButton.textContent = state.user ? 'Профиль' : 'Войти';
+  accountButton.title = state.user ? `Личный кабинет: ${state.user.name}` : 'Вход и регистрация';
   accountButton.setAttribute('aria-label', state.user ? 'Открыть личный кабинет' : 'Вход и регистрация');
   updateOrganizerNavigation();
 }
